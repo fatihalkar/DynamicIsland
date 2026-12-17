@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<ApplicationIcon>logo.ico</ApplicationIcon>
+		<Version>1.0.0</Version>
+		<TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<UseWPF>true</UseWPF>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+		<!-- Eski proje kopyasını ve testleri uygulama paketine dahil etme. -->
+		<DefaultItemExcludes>$(DefaultItemExcludes);DynamicIsland\**;tests\**</DefaultItemExcludes>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <None Remove="logo.ico" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Resource Include="logo.ico" />
+	</ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Interop.UIAutomationClient" Version="10.19041.0" />
+        <InternalsVisibleTo Include="Checks" />
+    </ItemGroup>
+</Project>

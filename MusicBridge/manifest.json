@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Dynamic Island • Müzik",
+  "version": "1.0.0",
+  "description": "Spotify ve YouTube Music oynatıcılarının beğeni düğmesini Dynamic Island’a bağlar.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsisfon5KWpgHGM9Jmi55cF5fCjRBGw1nPRrYXLjQMWTVSSkPOIeQEMshFQ1eJKeYysogVGDHwG91vZ+zSWhhUbtujSWAaXYwjHDLGbwP+ANKnlQrYaaM2ShO7pnR+iSjzE4cPfUXoyT6sdLBTCrotRsC9h2AnhxFzy1iwgtgAiIWMjE9reofjIlApnz6Q30OHkHqOGqmoNWVrfvM9AmJieoOGkqtzimgMENUiiw8vPiw7HlGTJX6GDXPwS6WwIh7uNhZDZWH5F1YYHxHTCEGU90x3UdV2NmSaijNl9zOW/pGi9Kcibs+XQ5vHOqmxheHu60fZ1/VWHfuqpvYPEsRYQIDAQAB",
+  "permissions": ["nativeMessaging"],
+  "host_permissions": ["https://open.spotify.com/*", "https://music.youtube.com/*"],
+  "background": {"service_worker": "worker.js"},
+  "content_scripts": [{
+    "matches": ["https://open.spotify.com/*", "https://music.youtube.com/*"],
+    "js": ["player.js"]
+  }]
+}
